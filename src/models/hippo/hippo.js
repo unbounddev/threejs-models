@@ -11,7 +11,7 @@ export class Hippo {
         this.scene = new THREE.Group();
         // create body
         const darkPinkMat = new THREE.MeshBasicMaterial({ color: darkPink });
-        const lightPinkMat = new THREE.MeshBasicMaterial({ color: lightPink });
+        const lightPinkMat = new THREE.MeshStandardMaterial({ color: lightPink });
         const bodyGeo = new THREE.BoxGeometry(1,1,1);
         const bodyMat = new THREE.MeshStandardMaterial({ color: 0xa5886c })
         const body = new THREE.Mesh(bodyGeo, bodyMat);
@@ -37,7 +37,7 @@ export class Hippo {
         snout.position.set(0, (3/16)+(1/4)+(4/8), 1-(1/8));
         this.scene.add(snout)
         const snoutBottomGeo = new THREE.BoxGeometry(7/8, 1/8, 6/8);
-        const snoutBottom = new THREE.Mesh(snoutBottomGeo, [bodyMat, bodyMat, darkPinkMat, bodyMat, bodyMat, bodyMat]);
+        const snoutBottom = new THREE.Mesh(snoutBottomGeo, [bodyMat, bodyMat, lightPinkMat, bodyMat, bodyMat, bodyMat]);
         snoutBottom.position.set(0, (1/16)+(1/4), 1-(1/8));
         this.scene.add(snoutBottom)
         const snoutBackGeo = new THREE.BoxGeometry(7/8, 3/8, 1/8);
